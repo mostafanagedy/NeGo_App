@@ -9,6 +9,7 @@ import {
 import { ReactionPopover, ReactionType, REACTION_CONFIG } from "./ReactionPopover";
 import { apiRequest, resolveImageUrl } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 interface Comment {
   _id: string;
@@ -51,6 +52,7 @@ export interface PostCardProps {
 
 export const PostCard: React.FC<PostCardProps> = ({ post }) => {
   const { user } = useAuth();
+  const { t } = useLocale();
   const [currentReaction, setCurrentReaction] = useState<ReactionType | null>(null);
   const [reactionsCount, setReactionsCount] = useState<number>(post.likesCount || 0);
   const [showReactionsPopover, setShowReactionsPopover] = useState(false);
@@ -248,9 +250,9 @@ export const PostCard: React.FC<PostCardProps> = ({ post }) => {
           <span>{reactionsCount}</span>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={loadComments} className="hover:underline">{post.commentsCount || comments.length} comments</button>
+          <button onClick={loadComments} className="hover:underline">{post.commentsCount || comments.length} {t("feed.comments")}</button>
           <span>•</span>
-          <span>{post.sharesCount || 0} shares</span>
+          <span>{post.sharesCount || 0} {t("feed.share")}</span>
         </div>
       </div>
 
@@ -266,19 +268,19 @@ export const PostCard: React.FC<PostCardProps> = ({ post }) => {
             className={`flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-xs font-semibold transition ${currentReaction ? REACTION_CONFIG[currentReaction].color : "text-gray-600 dark:text-gray-300"}`}
           >
             {currentReaction ? <span className="text-base">{REACTION_CONFIG[currentReaction].emoji}</span> : <ThumbsUp className="w-4 h-4" />}
-            <span>{currentReaction ? REACTION_CONFIG[currentReaction].label : "Like"}</span>
+            <span>{currentReaction ? REACTION_CONFIG[currentReaction].label : t("feed.like")}</span>
           </button>
         </div>
 
         <button onClick={loadComments} className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs font-semibold transition">
-          <MessageSquare className="w-4 h-4" /><span>Comment</span>
+          <MessageSquare className="w-4 h-4" /><span>{t("feed.comment")}</span>
         </button>
 
         <button className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs font-semibold transition">
-          <Share2 className="w-4 h-4" /><span>Share</span>
+          <Share2 className="w-4 h-4" /><span>{t("feed.share")}</span>
         </button>
 
-        <button onClick={handleSave} className={`p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition ${saved ? "text-blue-600" : "text-gray-400"}`} title={saved ? "Saved" : "Save post"}>
+        <button onClick={handleSave} className={`p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition ${saved ? "text-blue-600" : "text-gray-400"}`} title={saved ? t("feed.saved") : t("feed.save")}>
           <Bookmark className={`w-4 h-4 ${saved ? "fill-blue-600" : ""}`} />
         </button>
       </div>

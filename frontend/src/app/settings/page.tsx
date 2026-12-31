@@ -7,7 +7,21 @@ import { useLocale } from "@/context/LocaleContext";
 import { LOCALES, Locale } from "@/lib/i18n";
 
 function Toggle({ enabled, onChange }: { enabled: boolean; onChange: () => void }) {
-  return <button onClick={onChange} role="switch" aria-checked={enabled} className={`relative h-6 w-11 rounded-full transition-colors ${enabled ? "bg-blue-600" : "bg-gray-200 dark:bg-gray-600"}`}><span className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${enabled ? "translate-x-5" : "translate-x-1"}`} /></button>;
+  // The knob sits on the inline-start edge when off and the inline-end edge
+  // when on, so the switch reads the same in Arabic as it does in English.
+  return (
+    <button
+      onClick={onChange}
+      role="switch"
+      aria-checked={enabled}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${enabled ? "bg-blue-600" : "bg-gray-200 dark:bg-gray-600"}`}
+    >
+      <span
+        className="absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-all"
+        style={{ insetInlineStart: enabled ? "calc(100% - 1.25rem)" : "0.25rem" }}
+      />
+    </button>
+  );
 }
 
 export default function SettingsPage() {
