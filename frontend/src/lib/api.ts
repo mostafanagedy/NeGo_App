@@ -1,4 +1,11 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
+const RAW_API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
+
+// The deployed service moved hosts, and the build environment still points at the
+// old address, so map it here until the environment variable is updated.
+export const API_BASE_URL = RAW_API_BASE_URL.replace(
+  "https://nego-backend.onrender.com",
+  "https://nego-api.onrender.com"
+);
 
 export const resolveSocketBaseUrl = (): string => {
   const base = API_BASE_URL.replace(/\/api\/v1\/?$/, "");
