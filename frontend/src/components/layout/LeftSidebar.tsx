@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "@/context/LocaleContext";
 import {
   Home,
   Users,
@@ -19,21 +20,22 @@ import { resolveImageUrl } from "@/lib/api";
 
 export const LeftSidebar = () => {
   const pathname = usePathname();
+  const { t } = useLocale();
   const { user } = useAuth();
 
   const menuItems = [
-    { label: "Feed", icon: Home, href: "/", color: "text-blue-500" },
-    { label: "Friends", icon: Users, href: "/friends", color: "text-purple-500" },
-    { label: "Messages", icon: MessageSquare, href: "/messages", color: "text-green-500" },
-    { label: "Marketplace", icon: ShoppingBag, href: "/marketplace", color: "text-orange-500" },
-    { label: "Groups", icon: UsersRound, href: "/groups", color: "text-rose-500" },
-    { label: "Notifications", icon: Bell, href: "/notifications", color: "text-pink-500" },
+    { key: "nav.feed", label: "Feed", icon: Home, href: "/", color: "text-blue-500" },
+    { key: "nav.friends", label: "Friends", icon: Users, href: "/friends", color: "text-purple-500" },
+    { key: "nav.messages", label: "Messages", icon: MessageSquare, href: "/messages", color: "text-green-500" },
+    { key: "nav.marketplace", label: "Marketplace", icon: ShoppingBag, href: "/marketplace", color: "text-orange-500" },
+    { key: "nav.groups", label: "Groups", icon: UsersRound, href: "/groups", color: "text-rose-500" },
+    { key: "nav.notifications", label: "Notifications", icon: Bell, href: "/notifications", color: "text-pink-500" },
   ];
 
   const shortcuts = [
-    { label: "Events", icon: Calendar, href: "/events", color: "text-yellow-500" },
-    { label: "Gaming", icon: Gamepad2, href: "/gaming", color: "text-indigo-500" },
-    { label: "Saved Posts", icon: Bookmark, href: "/saved", color: "text-blue-600" },
+    { key: "nav.events", label: "Events", icon: Calendar, href: "/events", color: "text-yellow-500" },
+    { key: "nav.gaming", label: "Gaming", icon: Gamepad2, href: "/gaming", color: "text-indigo-500" },
+    { key: "nav.saved", label: "Saved Posts", icon: Bookmark, href: "/saved", color: "text-blue-600" },
   ];
 
   return (
@@ -73,7 +75,7 @@ export const LeftSidebar = () => {
                 }`}
               >
                 <Icon className={`w-5 h-5 ${item.color}`} />
-                <span>{item.label}</span>
+                <span>{t(item.key as any)}</span>
               </Link>
             );
           })}
@@ -100,7 +102,7 @@ export const LeftSidebar = () => {
                 }`}
               >
                 <Icon className={`w-5 h-5 ${item.color}`} />
-                <span>{item.label}</span>
+                <span>{t(item.key as any)}</span>
               </Link>
             );
           })}

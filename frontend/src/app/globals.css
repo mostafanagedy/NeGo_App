@@ -108,3 +108,15 @@ html.dark .glass-header, .dark .glass-header {
   height: 24px;
   opacity: 0.9;
 }
+
+/* ===== Language direction ===== */
+/* Icons that point somewhere (chevrons, arrows) follow the reading direction. */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Arabic sits better with a slightly taller line and a system Arabic face. */
+[dir="rtl"] body {
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, sans-serif;
+  letter-spacing: 0;
+}

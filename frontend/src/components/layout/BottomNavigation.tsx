@@ -5,18 +5,20 @@ import { usePathname } from "next/navigation";
 import { Bell, Home, MessageSquare, Settings, Users } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { resolveImageUrl } from "@/lib/api";
+import { useLocale } from "@/context/LocaleContext";
 
 const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/friends", label: "Friends", icon: Users },
-  { href: "/messages", label: "Messages", icon: MessageSquare },
-  { href: "/notifications", label: "Alerts", icon: Bell },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/", key: "nav.home", label: "Home", icon: Home },
+  { href: "/friends", key: "nav.friends", label: "Friends", icon: Users },
+  { href: "/messages", key: "nav.messages", label: "Messages", icon: MessageSquare },
+  { href: "/notifications", key: "nav.alerts", label: "Alerts", icon: Bell },
+  { href: "/settings", key: "nav.settings", label: "Settings", icon: Settings },
 ];
 
 export function BottomNavigation() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const { t } = useLocale();
 
   return (
     <nav
@@ -38,7 +40,7 @@ export function BottomNavigation() {
               <span className={`rounded-lg p-1 ${active ? "bg-blue-50 dark:bg-blue-950/50" : ""}`}>
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              {item.label}
+              {t(item.key as any)}
             </Link>
           );
         })}
@@ -58,7 +60,7 @@ export function BottomNavigation() {
                 className="h-5 w-5 rounded-full object-cover border border-blue-500"
               />
             </span>
-            Me
+            {t("nav.me")}
           </Link>
         )}
       </div>

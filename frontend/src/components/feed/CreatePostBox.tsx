@@ -4,12 +4,14 @@ import React, { useRef, useState } from "react";
 import { Image as ImageIcon, Video, Link2, X, Send } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { apiRequest, resolveImageUrl } from "@/lib/api";
+import { useLocale } from "@/context/LocaleContext";
 
 interface CreatePostBoxProps {
   onPostCreated?: (post: any) => void;
 }
 
 export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) => {
+  const { t } = useLocale();
   const { user } = useAuth();
   const [content, setContent] = useState("");
   const [linkUrl, setLinkUrl] = useState("");
@@ -82,7 +84,7 @@ export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) =
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder={`What's on your mind, ${user?.firstName || "friend"}?`}
+            placeholder={`${t("feed.composerPlaceholder")} ${user?.firstName || ""}`.trim()}
             rows={mediaPreview || showLink ? 3 : 2}
             className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 text-gray-900 dark:text-gray-100 placeholder-gray-400 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-100 dark:border-gray-700 resize-none transition"
           />
@@ -133,7 +135,7 @@ export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) =
             type="button"
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-xs font-semibold transition"
           >
-            <ImageIcon className="w-4 h-4 text-green-500" /> Photo
+            <ImageIcon className="w-4 h-4 text-green-500" /> {t("feed.photo")}
           </button>
           <input ref={imageRef} type="file" accept="image/*" className="hidden" onChange={handleFilePick("image")} />
 
@@ -143,7 +145,7 @@ export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) =
             type="button"
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-xs font-semibold transition"
           >
-            <Video className="w-4 h-4 text-red-500" /> Video
+            <Video className="w-4 h-4 text-red-500" /> {t("feed.video")}
           </button>
           <input ref={videoRef} type="file" accept="video/*" className="hidden" onChange={handleFilePick("video")} />
 
@@ -153,7 +155,7 @@ export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) =
             type="button"
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-xs font-semibold transition"
           >
-            <Link2 className="w-4 h-4 text-blue-500" /> Link
+            <Link2 className="w-4 h-4 text-blue-500" /> {t("feed.link")}
           </button>
         </div>
 
@@ -162,7 +164,7 @@ export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) =
           disabled={loading || (!content.trim() && !mediaFile && !linkUrl.trim())}
           className="px-5 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold rounded-full text-xs shadow-sm transition flex items-center gap-1.5"
         >
-          {loading ? "Posting..." : "Post"} <Send className="w-3.5 h-3.5" />
+          {loading ? t("feed.posting") : t("feed.post")} <Send className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>
