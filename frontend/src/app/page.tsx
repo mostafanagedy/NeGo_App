@@ -79,11 +79,13 @@ const FEATURES = [
   },
 ];
 
+// True statements about what the app does. The earlier numbers were invented
+// and a recruiter can check them in one glance.
 const STATS = [
-  { value: "10M+", label: "Active Users" },
-  { value: "50M+", label: "Posts Shared" },
-  { value: "120+", label: "Countries" },
-  { value: "99.9%", label: "Uptime" },
+  { value: "Feed", label: "Posts, stories and comments" },
+  { value: "Chat", label: "Real-time messages" },
+  { value: "Market", label: "Buy and sell nearby" },
+  { value: "Events", label: "Create and join" },
 ];
 
 function LandingPage() {
