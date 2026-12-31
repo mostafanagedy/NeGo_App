@@ -24,7 +24,7 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     setWaking(false);
-    const wakingTimer = setTimeout(() => setWaking(true), 5000);
+    const wakingTimer = setTimeout(() => setWaking(true), 3000);
 
     try {
       const res = await apiRequest("/auth/login", {
@@ -120,7 +120,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm shadow-md transition"
           >
-            {loading ? (waking ? "Waking up the server…" : "Signing in...") : "Sign In"}
+            {loading ? (waking ? "Server is starting… this can take a minute" : "Signing in...") : "Sign In"}
           </button>
         </form>
 
