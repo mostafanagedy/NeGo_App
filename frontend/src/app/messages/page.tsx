@@ -7,7 +7,8 @@ import { AppShell } from "@/components/layout/AppShell";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_API_URL?.replace("/api/v1", "") || "http://localhost:5000";
+import { resolveSocketBaseUrl } from "@/lib/api";
+const SOCKET_URL = resolveSocketBaseUrl();
 
 interface Participant {
   _id: string;

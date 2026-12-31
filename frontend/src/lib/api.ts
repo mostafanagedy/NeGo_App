@@ -49,18 +49,25 @@ export async function apiRequest<T = any>(
     reqHeaders["Content-Type"] = "application/json";
   }
 
+  // The API sleeps when idle on the free tier, and the first request after a
+  // quiet spell can take close to a minute, so wait longer before giving up.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 75000);
+
   try {
     const res = await fetch(`${API_BASE_URL}${endpoint}`, {
       method,
       headers: reqHeaders,
       body: isFormData ? body : body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
     });
+    clearTimeout(timeout);
 
     const contentType = res.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) {
       return {
         success: false,
-        message: `Server returned non-JSON response (${res.status}). Is the backend running?`,
+        message: "The server sent something unexpected. Please try again in a moment.",
         error: "non_json_response",
       };
     }
@@ -70,17 +77,21 @@ export async function apiRequest<T = any>(
     if (!res.ok) {
       return {
         success: false,
-        message: data.message || data.errors?.[0] || "API Request Failed",
+        message: data.message || data.errors?.[0] || "That did not work. Please try again.",
         error: data.message || "Failed",
       };
     }
 
     return data;
   } catch (error: any) {
+    clearTimeout(timeout);
+    const timedOut = error?.name === "AbortError";
     return {
       success: false,
-      message: "Network error. Is the backend running on port 5000?",
-      error: error.message,
+      message: timedOut
+        ? "The server is taking a while to wake up. Please try again in a moment."
+        : "Couldn't reach the server. Check your connection and try again.",
+      error: timedOut ? "timeout" : error?.message,
     };
   }
 }

@@ -54,3 +54,15 @@ html.dark .glass-header, .dark .glass-header {
   background-color: rgba(36, 37, 38, 0.95) !important;
   border-color: #3e4042 !important;
 }
+
+/* Password reveal: a small pop when the glyph swaps, no layout movement */
+@keyframes passwordEmojiPop {
+  0% { transform: scale(0.6); opacity: 0.4; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.password-emoji {
+  display: inline-block;
+  animation: passwordEmojiPop 180ms ease-out;
+}
