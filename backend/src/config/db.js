@@ -11,7 +11,17 @@ const buildUri = () => {
 
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(buildUri(), {
+    const uri = buildUri();
+    if (!uri) {
+      console.log("Database configuration missing", {
+        MONGODB_URI: Boolean(process.env.MONGODB_URI),
+        MONGODB_USER: Boolean(process.env.MONGODB_USER),
+        MONGODB_PASS: Boolean(process.env.MONGODB_PASS),
+        MONGODB_HOST: Boolean(process.env.MONGODB_HOST),
+      });
+      throw new Error("No MongoDB connection string could be built from the environment");
+    }
+    const conn = await mongoose.connect(uri, {
       dbName: process.env.MONGODB_DB || "nego_app",
     });
 
