@@ -15,9 +15,8 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Swap these two to change the reveal control.
-  const PASSWORD_HIDDEN_GLYPH = "\u{1FAE3}"; // face with peeking eye
-  const PASSWORD_SHOWN_GLYPH = "\u{1F440}"; // eyes
+  // Swap this to change the reveal control.
+  const PASSWORD_GLYPH = "\u{1F6F8}"; // flying saucer
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,11 +96,15 @@ export default function LoginPage() {
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
-                className="absolute inset-y-0 right-0 flex h-11 w-11 items-center justify-center rounded-xl text-lg leading-none select-none"
-                style={{ fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif' }}
+                className={`password-toggle${showPassword ? " is-revealed" : ""}`}
               >
-                <span key={showPassword ? "shown" : "hidden"} className="password-emoji" aria-hidden="true">
-                  {showPassword ? PASSWORD_SHOWN_GLYPH : PASSWORD_HIDDEN_GLYPH}
+                <span className="password-toggle__beam" aria-hidden="true" />
+                <span
+                  className="password-toggle__saucer"
+                  aria-hidden="true"
+                  style={{ fontFamily: '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif' }}
+                >
+                  {PASSWORD_GLYPH}
                 </span>
               </button>
             </div>

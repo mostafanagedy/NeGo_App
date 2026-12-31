@@ -55,14 +55,52 @@ html.dark .glass-header, .dark .glass-header {
   border-color: #3e4042 !important;
 }
 
-/* Password reveal: a small pop when the glyph swaps, no layout movement */
-@keyframes passwordEmojiPop {
-  0% { transform: scale(0.6); opacity: 0.4; }
-  60% { transform: scale(1.12); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
+/* Password reveal: a saucer that lights up and drops a beam over the field */
+.password-toggle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.password-emoji {
-  display: inline-block;
-  animation: passwordEmojiPop 180ms ease-out;
+.password-toggle__saucer {
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.55;
+  filter: grayscale(0.35) brightness(0.95);
+  transition: opacity 250ms ease, transform 250ms ease, filter 250ms ease;
+}
+
+.password-toggle.is-revealed .password-toggle__saucer {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.9));
+}
+
+.password-toggle__beam {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 18px;
+  height: 0;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, rgba(147, 197, 253, 0.85), rgba(147, 197, 253, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: height 250ms ease, opacity 250ms ease;
+}
+
+.password-toggle.is-revealed .password-toggle__beam {
+  height: 24px;
+  opacity: 0.9;
 }
