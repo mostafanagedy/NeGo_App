@@ -103,7 +103,7 @@
           "name": "Search Users",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/users/search?q=john", "host": ["{{baseUrl}}"], "path": ["users", "search"], "query": [{ "key": "q", "value": "john" }] }
+            "url": { "raw": "{{baseUrl}}/users/search?q=nego-demo", "host": ["{{baseUrl}}"], "path": ["users", "search"], "query": [{ "key": "q", "value": "nego-demo" }] }
           }
         },
         {
