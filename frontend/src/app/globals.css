@@ -60,7 +60,7 @@ html.dark .glass-header, .dark .glass-header {
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 2px;
+  inset-inline-end: 2px;
   width: 44px;
   display: flex;
   align-items: center;

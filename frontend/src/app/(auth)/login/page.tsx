@@ -53,7 +53,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-50 via-gray-100 to-indigo-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-100 dark:border-gray-700">
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 justify-center text-3xl font-black tracking-tight mb-2">
+          <Link href="/" dir="ltr" className="inline-flex items-center gap-2 justify-center text-3xl font-black tracking-tight mb-2">
             <svg width="36" height="36" viewBox="0 0 128 128" role="img" aria-label="NeGo Logo Symbol" className="shrink-0"><g fill="#F4A100"><path d="M18 22 L64 10 L64 84 Q64 87 62 89 L34 114 Q32.5 115.5 31 115.5 Q28.5 115.5 28.5 112.5 L28.5 46 L18 35 Z"></path><path d="M74 22 L102 12 L112 22 L112 84 Q112 86.5 110.5 88.5 L82 116 L74 123 Z"></path><rect x="66" y="40" width="8" height="22" rx="2" transform="skewX(-15)"></rect></g></svg>
             <span className="text-gray-900 dark:text-white">Ne</span>
             <span className="text-blue-600 dark:text-blue-500">Go</span>
@@ -96,7 +96,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-4 pr-16 py-3 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100"
+                className="w-full ps-4 pe-16 py-3 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100"
               />
               <button
                 type="button"
