@@ -27,7 +27,7 @@ export const resolveImageUrl = (path?: string): string => {
 export async function apiRequest<T = any>(
   endpoint: string,
   options: {
-    method?: "GET" | "POST" | "PUT" | "DELETE";
+    method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
     body?: any;
     headers?: Record<string, string>;
     isFormData?: boolean;
