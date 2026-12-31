@@ -15,9 +15,9 @@ const DEMO_POSTS = [
     _id: "p1",
     author: {
       _id: "u1",
-      firstName: "John",
-      lastName: "Doe",
-      username: "johndoe",
+      firstName: "NeGo-demo",
+      lastName: "",
+      username: "nego-demo",
       profilePicture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
       isVerified: true,
     },
@@ -125,13 +125,17 @@ function LandingPage() {
             >
               {t("landing.ctaPrimary")}
             </Link>
-            <Link
-              href="/login"
+            <a
+              href="#features"
               className="px-8 py-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-bold rounded-2xl text-base transition"
             >
               {t("landing.ctaSecondary")}
-            </Link>
+            </a>
           </div>
+
+          <p dir="auto" className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+            {t("landing.points")}
+          </p>
 
           {/* Mock UI preview */}
           <div className="mt-8 w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
@@ -163,7 +167,7 @@ function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="py-24 bg-gray-50 dark:bg-gray-900">
+      <section id="features" className="py-24 bg-gray-50 dark:bg-gray-900 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <h2 className="text-4xl font-black mb-3">{t("landing.featuresTitle")}</h2>

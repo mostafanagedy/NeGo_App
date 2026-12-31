@@ -68,10 +68,10 @@ export default function RegisterPage() {
   };
 
   const fields = [
-    { name: "firstName", label: t("register.firstName"), type: "text", placeholder: "John" },
-    { name: "lastName", label: t("register.lastName"), type: "text", placeholder: "Doe" },
-    { name: "username", label: t("register.username"), type: "text", placeholder: "johndoe" },
-    { name: "email", label: t("auth.email"), type: "email", placeholder: "john@example.com" },
+    { name: "firstName", label: t("register.firstName"), type: "text", placeholder: "NeGo-demo" },
+    { name: "lastName", label: t("register.lastName"), type: "text", placeholder: "" },
+    { name: "username", label: t("register.username"), type: "text", placeholder: "nego-demo" },
+    { name: "email", label: t("auth.email"), type: "email", placeholder: "nego-demo@example.com" },
     { name: "password", label: t("auth.password"), type: "password", placeholder: "••••••••" },
     { name: "confirmPassword", label: t("register.confirmPassword"), type: "password", placeholder: "••••••••" },
   ] as const;

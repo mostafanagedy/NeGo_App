@@ -19,17 +19,18 @@ import {
 } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 type Section = "overview" | "users" | "posts" | "comments" | "listings" | "groups" | "events";
 
 const SECTIONS: { key: Section; label: string; icon: React.ElementType }[] = [
-  { key: "overview", label: "Overview", icon: LayoutDashboard },
-  { key: "users", label: "Users", icon: Users },
-  { key: "posts", label: "Posts", icon: FileText },
-  { key: "comments", label: "Comments", icon: MessageSquare },
-  { key: "listings", label: "Listings", icon: ShoppingBag },
-  { key: "groups", label: "Groups", icon: UsersRound },
-  { key: "events", label: "Events", icon: CalendarDays },
+  { key: "overview", label: "admin.overview", icon: LayoutDashboard },
+  { key: "users", label: "admin.users", icon: Users },
+  { key: "posts", label: "admin.posts", icon: FileText },
+  { key: "comments", label: "admin.comments", icon: MessageSquare },
+  { key: "listings", label: "admin.listings", icon: ShoppingBag },
+  { key: "groups", label: "admin.groups", icon: UsersRound },
+  { key: "events", label: "admin.events", icon: CalendarDays },
 ];
 
 interface Row {
@@ -48,6 +49,7 @@ interface Counts {
 
 export default function AdminPage() {
   const { user, loading } = useAuth();
+  const { t } = useLocale();
   const [section, setSection] = useState<Section>("overview");
   const [counts, setCounts] = useState<Counts | null>(null);
   const [newestUsers, setNewestUsers] = useState<Row[]>([]);
@@ -106,8 +108,8 @@ export default function AdminPage() {
   }, [user, section, loadOverview, loadSection]);
 
   const sectionLabel = useMemo(
-    () => SECTIONS.find((item) => item.key === section)?.label || "",
-    [section],
+    () => t((SECTIONS.find((item) => item.key === section)?.label || "admin.overview") as any),
+    [section, t],
   );
 
   const describe = (row: Row): string => {
@@ -178,15 +180,15 @@ export default function AdminPage() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-500 dark:bg-amber-500/10">
             <ShieldAlert size={26} />
           </div>
-          <h1 className="text-lg font-bold text-gray-900 dark:text-gray-100">This area is for administrators</h1>
+          <h1 className="text-lg font-bold text-gray-900 dark:text-gray-100">{t("admin.deniedTitle")}</h1>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Your account doesn&apos;t have access to the dashboard. Everything else in NeGo is still yours to use.
+            {t("admin.deniedBody")}
           </p>
           <Link
             href="/"
             className="mt-6 inline-flex items-center justify-center rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
-            Back to the feed
+            {t("admin.backToFeed")}
           </Link>
         </div>
       </div>
@@ -218,7 +220,7 @@ export default function AdminPage() {
                   }`}
                 >
                   <Icon size={16} />
-                  {label}
+                  {t(label as any)}
                 </button>
               ))}
             </nav>
@@ -230,11 +232,11 @@ export default function AdminPage() {
             <div>
               <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">{sectionLabel}</h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                {section === "overview" ? "Everything in NeGo at a glance." : `${total} item${total === 1 ? "" : "s"}`}
+                {section === "overview" ? t("admin.overviewSub") : `${total}`}
               </p>
             </div>
             <Link href="/" className="text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400">
-              Back to the feed
+              {t("admin.backToFeed")}
             </Link>
           </header>
 
@@ -264,7 +266,7 @@ export default function AdminPage() {
                   ))}
               </div>
 
-              <h2 className="mt-6 mb-2 text-sm font-bold uppercase tracking-wide text-gray-400">Newest signups</h2>
+              <h2 className="mt-6 mb-2 text-sm font-bold uppercase tracking-wide text-gray-400">{t("admin.newest")}</h2>
               <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
                 {newestUsers.length === 0 ? (
                   <p className="px-4 py-6 text-sm text-gray-500 dark:text-gray-400">No accounts yet.</p>
@@ -300,7 +302,7 @@ export default function AdminPage() {
                     setSearch(event.target.value);
                     setPage(1);
                   }}
-                  placeholder={`Search ${section}`}
+                  placeholder={t("admin.search", { section: t(`admin.${section}` as any) })}
                   className="w-full bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400 dark:text-gray-100"
                 />
                 {busy && <Loader2 size={16} className="animate-spin text-blue-600" />}
@@ -354,14 +356,14 @@ export default function AdminPage() {
                                     onClick={() => setRole(row, row.role === "admin" ? "user" : "admin")}
                                     className="rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700/40"
                                   >
-                                    {row.role === "admin" ? "Make user" : "Make admin"}
+                                    {row.role === "admin" ? t("admin.makeUser") : t("admin.makeAdmin")}
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setSuspended(row, !row.suspended)}
                                     className="rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700/40"
                                   >
-                                    {row.suspended ? "Restore" : "Suspend"}
+                                    {row.suspended ? t("admin.unsuspend") : t("admin.suspend")}
                                   </button>
                                 </>
                               )}
@@ -413,9 +415,9 @@ export default function AdminPage() {
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-800">
-            <h2 className="text-base font-bold text-gray-900 dark:text-gray-100">Delete this {section.slice(0, -1)}?</h2>
+            <h2 className="text-base font-bold text-gray-900 dark:text-gray-100">{t("admin.deleteTitle")}</h2>
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              &ldquo;{confirming.label}&rdquo; will be removed for everyone. This can&apos;t be undone.
+              <span dir="auto">&ldquo;{confirming.label}&rdquo;</span>
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button
@@ -423,14 +425,14 @@ export default function AdminPage() {
                 onClick={() => setConfirming(null)}
                 className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 dark:border-gray-600 dark:text-gray-200"
               >
-                Keep it
+                {t("admin.keepIt")}
               </button>
               <button
                 type="button"
                 onClick={remove}
                 className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
               >
-                Delete
+                {t("common.delete")}
               </button>
             </div>
           </div>
