@@ -13,6 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [waking, setWaking] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   // Swap this to change the reveal control.
@@ -22,6 +23,8 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     setLoading(true);
+    setWaking(false);
+    const wakingTimer = setTimeout(() => setWaking(true), 5000);
 
     try {
       const res = await apiRequest("/auth/login", {
@@ -33,11 +36,13 @@ export default function LoginPage() {
         login(res.token, res.user);
         router.push("/");
       } else {
-        setError(res.message || "Invalid credentials");
+        setError(res.message || "That email and password don't match. Please try again.");
       }
     } catch (err: any) {
-      setError("An unexpected error occurred.");
+      setError("Something went wrong on our side. Please try again.");
     } finally {
+      clearTimeout(wakingTimer);
+      setWaking(false);
       setLoading(false);
     }
   };
@@ -115,7 +120,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm shadow-md transition"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? (waking ? "Waking up the server…" : "Signing in...") : "Sign In"}
           </button>
         </form>
 

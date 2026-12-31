@@ -49,19 +49,44 @@ export async function apiRequest<T = any>(
     reqHeaders["Content-Type"] = "application/json";
   }
 
-  // The API sleeps when idle on the free tier, and the first request after a
-  // quiet spell can take close to a minute, so wait longer before giving up.
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 75000);
+  // The API sleeps when idle on the free tier. A visitor should never see that
+  // as an error, so the request is retried quietly with a calm message in
+  // between, and only a genuinely unreachable server ends in a failure.
+  const ATTEMPT_TIMEOUT_MS = 40000;
+  const RETRY_DELAYS_MS = [0, 4000, 9000, 15000];
+
+  let res: Response | null = null;
+  let lastError: any = null;
+
+  for (let attempt = 0; attempt < RETRY_DELAYS_MS.length; attempt += 1) {
+    if (RETRY_DELAYS_MS[attempt] > 0) {
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ATTEMPT_TIMEOUT_MS);
+    try {
+      res = await fetch(`${API_BASE_URL}${endpoint}`, {
+        method,
+        headers: reqHeaders,
+        body: isFormData ? body : body ? JSON.stringify(body) : undefined,
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      break;
+    } catch (error: any) {
+      clearTimeout(timer);
+      lastError = error;
+      // A real answer from the server, even an error one, is never retried.
+      if (error?.name !== "AbortError" && !/Failed to fetch|NetworkError|load failed/i.test(error?.message || "")) {
+        break;
+      }
+    }
+  }
 
   try {
-    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
-      method,
-      headers: reqHeaders,
-      body: isFormData ? body : body ? JSON.stringify(body) : undefined,
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
+    if (!res) {
+      throw lastError || new Error("unreachable");
+    }
 
     const contentType = res.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) {
@@ -84,12 +109,11 @@ export async function apiRequest<T = any>(
 
     return data;
   } catch (error: any) {
-    clearTimeout(timeout);
     const timedOut = error?.name === "AbortError";
     return {
       success: false,
       message: timedOut
-        ? "The server is taking a while to wake up. Please try again in a moment."
+        ? "The server is taking longer than usual. Please try again."
         : "Couldn't reach the server. Check your connection and try again.",
       error: timedOut ? "timeout" : error?.message,
     };

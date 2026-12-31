@@ -19,6 +19,7 @@ export default function RegisterPage() {
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [waking, setWaking] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -27,9 +28,12 @@ export default function RegisterPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setWaking(false);
+    const wakingTimer = setTimeout(() => setWaking(true), 5000);
 
     if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.");
+      clearTimeout(wakingTimer);
+      setError("Those passwords don't match.");
       return;
     }
 
@@ -50,11 +54,13 @@ export default function RegisterPage() {
         login(res.token, res.user);
         router.push("/");
       } else {
-        setError(res.message || "Registration failed. Please try again.");
+        setError(res.message || "We couldn't create your account. Please try again.");
       }
     } catch {
-      setError("An unexpected error occurred.");
+      setError("Something went wrong on our side. Please try again.");
     } finally {
+      clearTimeout(wakingTimer);
+      setWaking(false);
       setLoading(false);
     }
   };
@@ -131,7 +137,7 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm shadow-md transition"
           >
-            {loading ? "Creating account..." : "Create Account"}
+            {loading ? (waking ? "Waking up the server…" : "Creating account...") : "Create Account"}
           </button>
         </form>
 
