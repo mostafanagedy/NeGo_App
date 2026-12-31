@@ -16,7 +16,8 @@ const protect = require("../middlewares/auth.middleware");
 
 const getProfile = asyncHandler(async (req, res) => {
   const user = await getUserProfile(
-    req.params.username
+    req.params.username,
+    req.user && req.user._id
   );
 
   return res.status(200).json({
