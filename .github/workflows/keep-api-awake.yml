@@ -27,11 +27,13 @@ jobs:
             echo "Not due yet (every ${PING_EVERY_MINUTES} minutes); skipping."
             exit 0
           fi
-          for i in 1 2 3; do
-            code=$(curl -sS -m 90 -o /dev/null -w "%{http_code}" https://nego-api.onrender.com/ || echo "000")
+          # A sleeping instance answers 502/503 until it has booted, so keep
+          # asking for up to three minutes before calling it a failure.
+          for i in $(seq 1 18); do
+            code=$(curl -sS -m 30 -o /dev/null -w "%{http_code}" https://nego-api.onrender.com/ || echo "000")
             echo "attempt $i -> $code"
             if [ "$code" = "200" ]; then exit 0; fi
             sleep 10
           done
-          echo "The API did not answer with 200."
+          echo "The API did not answer with 200 within three minutes."
           exit 1
