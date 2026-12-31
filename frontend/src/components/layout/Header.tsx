@@ -49,7 +49,7 @@ export const Header = () => {
     searchTimer.current = setTimeout(async () => {
       setSearchLoading(true);
       try {
-        const res = await fetch(`http://localhost:5000/api/v1/users/search?q=${encodeURIComponent(val)}`);
+        const res = await fetch(`${API_BASE_URL}/users/search?q=${encodeURIComponent(val)}`);
         const data = await res.json();
         setSearchResults(data.users || []);
         setShowSearch(true);
@@ -116,7 +116,7 @@ export const Header = () => {
                       className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition"
                     >
                       <img
-                        src={u.profilePicture ? `http://localhost:5000${u.profilePicture}` : `https://i.pravatar.cc/150?u=${u._id}`}
+                        src={u.profilePicture ? resolveImageUrl(u.profilePicture) : `https://i.pravatar.cc/150?u=${u._id}`}
                         className="w-9 h-9 rounded-full object-cover shrink-0"
                         alt=""
                       />

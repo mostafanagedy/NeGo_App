@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 import { Heart, MessageCircle, UserPlus } from "lucide-react";
 import { io, Socket } from "socket.io-client";
 import { useAuth } from "@/context/AuthContext";
-import { resolveSocketBaseUrl } from "@/lib/api";
+import { resolveSocketBaseUrl, resolveImageUrl } from "@/lib/api";
 
 export type NotifType = "like" | "comment" | "follow";
 
@@ -78,9 +78,7 @@ export function NotificationsProvider({ children }: { children: React.ReactNode 
         type: data.type as NotifType,
         title: data.title,
         avatar: data.avatar
-          ? data.avatar.startsWith("http")
-            ? data.avatar
-            : `http://localhost:5000${data.avatar}`
+          ? resolveImageUrl(data.avatar)
           : `https://i.pravatar.cc/150?u=${data.fromUser?._id}`,
         time: timeAgo(data.time),
         unread: true,
