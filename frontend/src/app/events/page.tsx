@@ -5,6 +5,7 @@ import { Search, Plus, X, Calendar, MapPin, Globe, Lock, Users, Clock } from "lu
 import { AppShell } from "@/components/layout/AppShell";
 import { apiRequest, resolveImageUrl } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 const CATEGORIES = ["All", "Technology", "Sports", "Art", "Music", "Gaming", "Education", "Business", "Social", "Other"];
 
@@ -55,6 +56,7 @@ function formatTime(dateStr: string) {
 }
 
 export default function EventsPage() {
+  const { t } = useLocale();
   const { user } = useAuth();
   const [tab, setTab] = useState<"upcoming" | "my">("upcoming");
   const [events, setEvents] = useState<Event[]>(DEMO_EVENTS as any);
@@ -129,7 +131,7 @@ export default function EventsPage() {
             </span>
             <div>
               <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">Events</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Discover and join events near you.</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{t("events.subtitle")}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -139,7 +141,7 @@ export default function EventsPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search events..."
+                placeholder={t("events.search")}
                 className="pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-900 dark:text-gray-100 w-48"
               />
             </div>
@@ -284,7 +286,7 @@ export default function EventsPage() {
               {selected.isOnline && (
                 <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                   <Globe className="w-4 h-4 text-orange-500" />
-                  <span>Online Event</span>
+                  <span>{t("events.online")}</span>
                 </div>
               )}
               <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
@@ -323,7 +325,7 @@ export default function EventsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setShowCreate(false)}>
           <div className="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-md shadow-2xl p-6 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-black text-gray-900 dark:text-gray-100">Create Event</h2>
+              <h2 className="text-lg font-black text-gray-900 dark:text-gray-100">{t("events.create")}</h2>
               <button onClick={() => setShowCreate(false)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                 <X className="w-4 h-4 text-gray-400" />
               </button>
@@ -331,11 +333,11 @@ export default function EventsPage() {
 
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Event Title</label>
+                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("events.titleLabel")}</label>
                 <input
                   required
                   type="text"
-                  placeholder="e.g. React Summit Cairo 2025"
+                  placeholder={t("events.titlePlaceholder")}
                   value={form.title}
                   onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-900 dark:text-gray-100"
@@ -343,10 +345,10 @@ export default function EventsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Description</label>
+                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("events.description")}</label>
                 <textarea
                   rows={3}
-                  placeholder="What is this event about?"
+                  placeholder={t("events.descriptionPlaceholder")}
                   value={form.description}
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-900 dark:text-gray-100 resize-none"
@@ -355,7 +357,7 @@ export default function EventsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("events.category")}</label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
@@ -365,23 +367,23 @@ export default function EventsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Privacy</label>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("events.privacy")}</label>
                   <select
                     value={form.privacy}
                     onChange={(e) => setForm((p) => ({ ...p, privacy: e.target.value }))}
                     className="w-full px-3 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-900 dark:text-gray-100"
                   >
-                    <option value="public">Public</option>
-                    <option value="private">Private</option>
+                    <option value="public">{t("common.public")}</option>
+                    <option value="private">{t("common.private")}</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Location</label>
+                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("events.location")}</label>
                 <input
                   type="text"
-                  placeholder="Address or leave empty for online"
+                  placeholder={t("events.locationPlaceholder")}
                   value={form.location}
                   onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 text-gray-900 dark:text-gray-100"
@@ -395,7 +397,7 @@ export default function EventsPage() {
                   onChange={(e) => setForm((p) => ({ ...p, isOnline: e.target.checked }))}
                   className="w-4 h-4 rounded accent-orange-500"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">Online Event</span>
+                <span className="text-sm text-gray-700 dark:text-gray-300">{t("events.online")}</span>
               </label>
 
               <div className="grid grid-cols-2 gap-3">
