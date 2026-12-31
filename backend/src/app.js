@@ -15,6 +15,7 @@ const chatRoutes = require("./routes/chat.routes");
 const marketplaceRoutes = require("./routes/marketplace.routes");
 const groupsRoutes = require("./routes/groups.routes");
 const eventsRoutes = require("./routes/events.routes");
+const adminRoutes = require("./routes/admin.routes");
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use("/api/v1/chat", chatRoutes);
 app.use("/api/v1/marketplace", marketplaceRoutes);
 app.use("/api/v1/groups", groupsRoutes);
 app.use("/api/v1/events", eventsRoutes);
+app.use("/api/v1/admin", adminRoutes);
 
 app.use(errorHandler);
 

@@ -14,6 +14,8 @@ export interface User {
   coverPicture?: string;
   bio?: string;
   isVerified?: boolean;
+  role?: "user" | "admin";
+  suspended?: boolean;
 }
 
 interface AuthContextType {

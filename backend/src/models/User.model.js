@@ -87,6 +87,17 @@ const userSchema = new mongoose.Schema(
       },
     ],
 
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
+
+    suspended: {
+      type: Boolean,
+      default: false,
+    },
+
     socialLinks: {
       whatsapp:  { type: String, default: "" },
       linkedin:  { type: String, default: "" },
