@@ -91,14 +91,33 @@ export async function apiRequest<T = any>(
 
   try {
     if (!res) {
-      throw lastError || new Error("unreachable");
+      const timedOut = lastError?.name === "AbortError";
+      // Say which host we could not reach: a stale cached bundle pointed at a dead
+      // host is invisible otherwise, and it looks exactly like a slow cold start.
+      console.warn(
+        `[NeGo] no response from ${API_BASE_URL}${endpoint} after ${Math.round(
+          (Date.now() - startedAt) / 1000
+        )}s (${timedOut ? "timed out" : "network error"})`,
+        lastError?.message || lastError
+      );
+      return {
+        success: false,
+        message: timedOut
+          ? "The server is still starting. It can take up to a minute, so give it a moment and try again."
+          : "The app cannot reach its server right now. Check your connection and reload the page.",
+        error: timedOut ? "timeout" : "unreachable",
+      };
     }
 
     const contentType = res.headers.get("content-type") || "";
     if (!contentType.includes("application/json")) {
+      // A gateway answer or a suspended host, never the API itself.
+      console.warn(
+        `[NeGo] ${API_BASE_URL}${endpoint} answered ${res.status} with ${contentType || "no content type"} instead of JSON - the app may be talking to a host that is not the API`
+      );
       return {
         success: false,
-        message: "The server sent something unexpected. Please try again in a moment.",
+        message: "The app cannot reach its server right now. Reload the page to pick up the latest version.",
         error: "non_json_response",
       };
     }
@@ -115,13 +134,11 @@ export async function apiRequest<T = any>(
 
     return data;
   } catch (error: any) {
-    const timedOut = error?.name === "AbortError";
+    console.warn(`[NeGo] could not read the answer from ${API_BASE_URL}${endpoint}`, error?.message || error);
     return {
       success: false,
-      message: timedOut
-        ? "The server is still starting. It can take up to a minute, so give it a moment and try again."
-        : "The server did not answer in time. It is probably still starting, so try again in a moment.",
-      error: timedOut ? "timeout" : error?.message,
+      message: "The app cannot reach its server right now. Check your connection and reload the page.",
+      error: error?.message || "unreadable_response",
     };
   }
 }
