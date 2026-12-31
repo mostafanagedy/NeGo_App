@@ -15,9 +15,9 @@ const DEMO_POSTS = [
     _id: "p1",
     author: {
       _id: "u1",
-      firstName: "John",
-      lastName: "Doe",
-      username: "johndoe",
+      firstName: "NeGo-demo",
+      lastName: "",
+      username: "nego-demo",
       profilePicture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
       isVerified: true,
     },

@@ -43,7 +43,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"username\": \"johndoe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"Password123\"\n}"
+              "raw": "{\n  \"firstName\": \"NeGo-demo\",\n  \"lastName\": \"\",\n  \"username\": \"nego-demo\",\n  \"email\": \"nego-demo@example.com\",\n  \"password\": \"Password123\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
           }
@@ -57,7 +57,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"Password123\"\n}"
+              "raw": "{\n  \"email\": \"nego-demo@example.com\",\n  \"password\": \"Password123\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
           }
@@ -94,7 +94,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"bio\": \"Software Engineer & Tech Enthusiast\",\n  \"location\": \"San Francisco, CA\",\n  \"website\": \"https://johndoe.dev\"\n}"
+              "raw": "{\n  \"bio\": \"Software Engineer & Tech Enthusiast\",\n  \"location\": \"San Francisco, CA\",\n  \"website\": \"https://nego.example\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/users/profile", "host": ["{{baseUrl}}"], "path": ["users", "profile"] }
           }
@@ -158,7 +158,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"content\": \"Hello NeGo world! #technology @johndoe\",\n  \"visibility\": \"public\"\n}"
+              "raw": "{\n  \"content\": \"Hello NeGo world! #technology @nego-demo\",\n  \"visibility\": \"public\"\n}"
             },
             "url": { "raw": "{{baseUrl}}/posts", "host": ["{{baseUrl}}"], "path": ["posts"] }
           }
