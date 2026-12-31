@@ -49,21 +49,27 @@ export async function apiRequest<T = any>(
     reqHeaders["Content-Type"] = "application/json";
   }
 
-  // The API sleeps when idle on the free tier. A visitor should never see that
-  // as an error, so the request is retried quietly with a calm message in
-  // between, and only a genuinely unreachable server ends in a failure.
-  const ATTEMPT_TIMEOUT_MS = 40000;
-  const RETRY_DELAYS_MS = [0, 4000, 9000, 15000];
+  // The API sleeps when idle on the free tier, and a sleeping instance needs
+  // close to a minute to boot. A visitor should never see that as an error, so
+  // keep trying for a little over ninety seconds and only fail after that.
+  const ATTEMPT_TIMEOUT_MS = 45000;
+  const TOTAL_WAIT_MS = 100000;
+  const RETRY_DELAYS_MS = [0, 3000, 6000, 10000, 15000, 20000];
+  const startedAt = Date.now();
 
   let res: Response | null = null;
   let lastError: any = null;
 
   for (let attempt = 0; attempt < RETRY_DELAYS_MS.length; attempt += 1) {
-    if (RETRY_DELAYS_MS[attempt] > 0) {
-      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+    const delay = RETRY_DELAYS_MS[attempt];
+    if (delay > 0) {
+      if (Date.now() - startedAt + delay >= TOTAL_WAIT_MS) break;
+      await new Promise((resolve) => setTimeout(resolve, delay));
     }
+    const remaining = TOTAL_WAIT_MS - (Date.now() - startedAt);
+    const attemptTimeout = Math.max(5000, Math.min(ATTEMPT_TIMEOUT_MS, remaining));
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), ATTEMPT_TIMEOUT_MS);
+    const timer = setTimeout(() => controller.abort(), attemptTimeout);
     try {
       res = await fetch(`${API_BASE_URL}${endpoint}`, {
         method,
@@ -113,8 +119,8 @@ export async function apiRequest<T = any>(
     return {
       success: false,
       message: timedOut
-        ? "The server is taking longer than usual. Please try again."
-        : "Couldn't reach the server. Check your connection and try again.",
+        ? "The server is still starting. It can take up to a minute, so give it a moment and try again."
+        : "The server did not answer in time. It is probably still starting, so try again in a moment.",
       error: timedOut ? "timeout" : error?.message,
     };
   }

@@ -29,7 +29,7 @@ export default function RegisterPage() {
     e.preventDefault();
     setError("");
     setWaking(false);
-    const wakingTimer = setTimeout(() => setWaking(true), 5000);
+    const wakingTimer = setTimeout(() => setWaking(true), 3000);
 
     if (form.password !== form.confirmPassword) {
       clearTimeout(wakingTimer);
@@ -137,7 +137,7 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm shadow-md transition"
           >
-            {loading ? (waking ? "Waking up the server…" : "Creating account...") : "Create Account"}
+            {loading ? (waking ? "Server is starting… this can take a minute" : "Creating account...") : "Create Account"}
           </button>
         </form>
 
