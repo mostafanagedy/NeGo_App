@@ -60,7 +60,7 @@ html.dark .glass-header, .dark .glass-header {
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 0;
+  right: 2px;
   width: 44px;
   display: flex;
   align-items: center;
@@ -73,22 +73,22 @@ html.dark .glass-header, .dark .glass-header {
 }
 
 .password-toggle__saucer {
-  font-size: 18px;
+  font-size: 26px;
   line-height: 1;
-  opacity: 0.55;
-  filter: grayscale(0.35) brightness(0.95);
+  opacity: 0.92;
+  filter: saturate(1.15) contrast(1.15) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
   transition: opacity 250ms ease, transform 250ms ease, filter 250ms ease;
 }
 
 .password-toggle.is-revealed .password-toggle__saucer {
   opacity: 1;
   transform: translateY(-1px) scale(1.08);
-  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.9));
+  filter: saturate(1.25) contrast(1.15) drop-shadow(0 0 8px rgba(96, 165, 250, 0.95));
 }
 
 .password-toggle__beam {
   position: absolute;
-  top: 24px;
+  top: 30px;
   left: 50%;
   width: 18px;
   height: 0;
