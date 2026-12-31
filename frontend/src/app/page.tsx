@@ -48,48 +48,25 @@ const DEMO_POSTS = [
 ];
 
 const FEATURES = [
-  {
-    icon: "💬",
-    title: "Real-time Messaging",
-    desc: "Chat instantly with friends and groups with live updates.",
-  },
-  {
-    icon: "🌍",
-    title: "Global Communities",
-    desc: "Join groups that match your interests from around the world.",
-  },
-  {
-    icon: "🛒",
-    title: "Marketplace",
-    desc: "Buy and sell within your trusted social network.",
-  },
-  {
-    icon: "🎮",
-    title: "Gaming Hub",
-    desc: "Connect with gamers, share clips, and find teammates.",
-  },
-  {
-    icon: "📅",
-    title: "Events",
-    desc: "Discover and create events in your community.",
-  },
-  {
-    icon: "🔔",
-    title: "Smart Notifications",
-    desc: "Stay updated with what matters most to you.",
-  },
-];
+  { icon: "💬", title: "landing.f.chat", desc: "landing.f.chatDesc" },
+  { icon: "🌍", title: "landing.f.communities", desc: "landing.f.communitiesDesc" },
+  { icon: "🛒", title: "landing.f.market", desc: "landing.f.marketDesc" },
+  { icon: "🎮", title: "landing.f.gaming", desc: "landing.f.gamingDesc" },
+  { icon: "📅", title: "landing.f.events", desc: "landing.f.eventsDesc" },
+  { icon: "🔔", title: "landing.f.notifications", desc: "landing.f.notificationsDesc" },
+] as const;
 
 // True statements about what the app does. The earlier numbers were invented
 // and a recruiter can check them in one glance.
 const STATS = [
-  { value: "Feed", label: "Posts, stories and comments" },
-  { value: "Chat", label: "Real-time messages" },
-  { value: "Market", label: "Buy and sell nearby" },
-  { value: "Events", label: "Create and join" },
-];
+  { value: "landing.s.feed", label: "landing.s.feedDesc" },
+  { value: "landing.s.chat", label: "landing.s.chatDesc" },
+  { value: "landing.s.market", label: "landing.s.marketDesc" },
+  { value: "landing.s.events", label: "landing.s.eventsDesc" },
+] as const;
 
 function LandingPage() {
+  const { t } = useLocale();
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 overflow-x-hidden">
       {/* Navbar */}
@@ -110,10 +87,10 @@ function LandingPage() {
           </div>
           <div className="flex items-center gap-3">
             <Link href="/login" className="text-sm font-semibold text-gray-600 dark:text-gray-300 hover:text-blue-600 transition">
-              Sign In
+              {t("landing.signIn")}
             </Link>
             <Link href="/register" className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-full transition shadow-md">
-              Join Now
+              {t("landing.joinNow")}
             </Link>
           </div>
         </div>
@@ -127,18 +104,18 @@ function LandingPage() {
 
         <div className="relative max-w-6xl mx-auto px-6 py-24 md:py-36 flex flex-col items-center text-center gap-8">
           <span className="px-4 py-1.5 bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full tracking-widest uppercase border border-blue-100 dark:border-blue-800">
-            🚀 Next-Generation Social Platform
+            🚀 {t("landing.badge")}
           </span>
 
           <h1 className="text-5xl md:text-7xl font-black leading-tight tracking-tight">
-            Connect. Share.{" "}
+            {t("landing.heroLead")}{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">
-              Belong.
+              {t("landing.heroAccent")}
             </span>
           </h1>
 
           <p className="max-w-xl text-lg text-gray-500 dark:text-gray-400 leading-relaxed">
-            NeGo brings people together through real conversations, vibrant communities, and experiences that matter.
+            {t("landing.heroBody")}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -146,13 +123,13 @@ function LandingPage() {
               href="/register"
               className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl text-base shadow-lg shadow-blue-500/30 transition hover:scale-105 active:scale-95"
             >
-              سجّل الآن — مجاناً 🎉
+              {t("landing.ctaPrimary")}
             </Link>
             <Link
               href="/login"
               className="px-8 py-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-bold rounded-2xl text-base transition"
             >
-              تسجيل الدخول
+              {t("landing.ctaSecondary")}
             </Link>
           </div>
 
@@ -166,7 +143,7 @@ function LandingPage() {
             </div>
             <img
               src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=1200"
-              alt="NeGo App Preview"
+              alt={t("landing.previewAlt")}
               className="w-full object-cover h-64 md:h-80"
             />
           </div>
@@ -178,8 +155,8 @@ function LandingPage() {
         <div className="max-w-4xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
           {STATS.map((s) => (
             <div key={s.label}>
-              <div className="text-4xl font-black">{s.value}</div>
-              <div className="text-sm font-medium text-blue-100 mt-1">{s.label}</div>
+              <div className="text-4xl font-black">{t(s.value)}</div>
+              <div className="text-sm font-medium text-blue-100 mt-1">{t(s.label)}</div>
             </div>
           ))}
         </div>
@@ -189,8 +166,8 @@ function LandingPage() {
       <section className="py-24 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
-            <h2 className="text-4xl font-black mb-3">Everything you need</h2>
-            <p className="text-gray-500 dark:text-gray-400">One platform. Endless possibilities.</p>
+            <h2 className="text-4xl font-black mb-3">{t("landing.featuresTitle")}</h2>
+            <p className="text-gray-500 dark:text-gray-400">{t("landing.featuresBody")}</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEATURES.map((f) => (
@@ -199,8 +176,8 @@ function LandingPage() {
                 className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:-translate-y-1 transition"
               >
                 <div className="text-4xl mb-4">{f.icon}</div>
-                <h3 className="font-bold text-lg mb-1">{f.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400">{f.desc}</p>
+                <h3 className="font-bold text-lg mb-1">{t(f.title)}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{t(f.desc)}</p>
               </div>
             ))}
           </div>
@@ -210,13 +187,13 @@ function LandingPage() {
       {/* CTA */}
       <section className="py-24 bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-center">
         <div className="max-w-2xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-black mb-4">Ready to join NeGo?</h2>
-          <p className="text-blue-100 mb-8 text-lg">Millions of people are already connecting. Don't miss out.</p>
+          <h2 className="text-4xl md:text-5xl font-black mb-4">{t("landing.ctaTitle")}</h2>
+          <p className="text-blue-100 mb-8 text-lg">{t("landing.ctaBody")}</p>
           <Link
             href="/register"
             className="inline-block px-10 py-4 bg-white text-blue-600 font-black rounded-2xl text-lg shadow-xl hover:scale-105 active:scale-95 transition"
           >
-            سجّل الآن مجاناً 🚀
+            {t("landing.ctaButton")}
           </Link>
         </div>
       </section>
