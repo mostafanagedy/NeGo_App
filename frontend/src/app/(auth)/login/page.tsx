@@ -31,7 +31,7 @@ export default function LoginPage() {
     try {
       const res = await apiRequest("/auth/login", {
         method: "POST",
-        body: { email, password },
+        body: { email: email.trim(), password: password.trim() },
       });
 
       if (res.success && res.token && res.user) {
