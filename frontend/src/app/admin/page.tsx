@@ -356,14 +356,14 @@ export default function AdminPage() {
                                     onClick={() => setRole(row, row.role === "admin" ? "user" : "admin")}
                                     className="rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700/40"
                                   >
-                                    {row.role === "admin" ? "Make user" : "Make admin"}
+                                    {row.role === "admin" ? t("admin.makeUser") : t("admin.makeAdmin")}
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setSuspended(row, !row.suspended)}
                                     className="rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700/40"
                                   >
-                                    {row.suspended ? "Restore" : "Suspend"}
+                                    {row.suspended ? t("admin.unsuspend") : t("admin.suspend")}
                                   </button>
                                 </>
                               )}
@@ -415,9 +415,9 @@ export default function AdminPage() {
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-800">
-            <h2 className="text-base font-bold text-gray-900 dark:text-gray-100">Delete this {section.slice(0, -1)}?</h2>
+            <h2 className="text-base font-bold text-gray-900 dark:text-gray-100">{t("admin.deleteTitle")}</h2>
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              &ldquo;{confirming.label}&rdquo; will be removed for everyone. This can&apos;t be undone.
+              <span dir="auto">&ldquo;{confirming.label}&rdquo;</span>
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button
@@ -432,7 +432,7 @@ export default function AdminPage() {
                 onClick={remove}
                 className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
               >
-                Delete
+                {t("common.delete")}
               </button>
             </div>
           </div>
