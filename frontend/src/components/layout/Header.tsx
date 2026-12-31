@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Logo } from "@/components/common/Logo";
-import { resolveImageUrl } from "@/lib/api";
+import { resolveImageUrl, API_BASE_URL } from "@/lib/api";
 import { useNotifications, NOTIF_ICONS, NOTIF_COLORS, NotifType } from "@/context/NotificationsContext";
 
 export const Header = () => {

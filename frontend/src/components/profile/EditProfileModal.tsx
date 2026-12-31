@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { X, Camera, Loader2, Github, Linkedin, Instagram, Twitter } from "lucide-react";
+import { X, Camera, Loader2 } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { resolveImageUrl } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
