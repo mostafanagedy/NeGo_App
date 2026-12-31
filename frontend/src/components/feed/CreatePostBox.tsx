@@ -84,7 +84,7 @@ export const CreatePostBox: React.FC<CreatePostBoxProps> = ({ onPostCreated }) =
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder={`${t("feed.composerPlaceholder")} ${user?.firstName || ""}`.trim()}
+            placeholder={user?.firstName ? t("feed.composerPlaceholderName", { name: user.firstName }) : t("feed.composerPlaceholder")}
             rows={mediaPreview || showLink ? 3 : 2}
             className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 text-gray-900 dark:text-gray-100 placeholder-gray-400 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 border border-gray-100 dark:border-gray-700 resize-none transition"
           />
