@@ -73,32 +73,26 @@ html.dark .glass-header, .dark .glass-header {
 }
 
 .password-toggle__saucer {
-  font-size: 24px;
+  font-size: 30px;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 50% 40%, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0.06));
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.10);
-  opacity: 0.95;
-  filter: saturate(1.15) contrast(1.15) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
-  transition: opacity 250ms ease, transform 250ms ease, filter 250ms ease;
+  width: 40px;
+  height: 40px;
+  opacity: 1;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+  transition: transform 250ms ease, filter 250ms ease;
 }
 
 .password-toggle.is-revealed .password-toggle__saucer {
-  opacity: 1;
-  background: radial-gradient(circle at 50% 40%, rgba(96, 165, 250, 0.28), rgba(96, 165, 250, 0.08));
-  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.45);
-  transform: translateY(-1px) scale(1.08);
-  filter: saturate(1.25) contrast(1.15) drop-shadow(0 0 8px rgba(96, 165, 250, 0.95));
+  transform: translateY(-1px) scale(1.06);
+  filter: drop-shadow(0 0 9px rgba(96, 165, 250, 0.95));
 }
 
 .password-toggle__beam {
   position: absolute;
-  top: 30px;
+  top: 34px;
   left: 50%;
   width: 18px;
   height: 0;
