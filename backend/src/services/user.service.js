@@ -4,15 +4,44 @@ const AppError = require("../utils/AppError")
 
 
 
-const getUserProfile = async (username) => {
+// What any visitor may see about an account. Email, role and suspension stay
+// out of it: the profile route is public, so anything listed here is public too.
+const PUBLIC_PROFILE_FIELDS = [
+  "firstName",
+  "lastName",
+  "username",
+  "profilePicture",
+  "coverPicture",
+  "bio",
+  "isVerified",
+  "location",
+  "website",
+  "work",
+  "education",
+  "socialLinks",
+  "followers",
+  "following",
+  "createdAt",
+].join(" ");
+
+const getUserProfile = async (username, viewerId) => {
   const user = await User.findOne({
     username,
-  }).select("-password");
+  }).select(PUBLIC_PROFILE_FIELDS);
   if (!user) {
     throw new AppError(
       "User not found",404
     )
-  }return user
+  }
+
+  const isOwner =
+    Boolean(viewerId) && String(user._id) === String(viewerId);
+
+  if (!isOwner) return user;
+
+  // The account owner still sees their own email and standing.
+  const owner = await User.findById(user._id).select("-password");
+  return owner;
 }
 const updateUserProfile = async(
   userId,

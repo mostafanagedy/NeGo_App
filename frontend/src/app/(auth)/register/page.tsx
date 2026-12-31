@@ -5,10 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 export default function RegisterPage() {
   const router = useRouter();
   const { login } = useAuth();
+  const { t } = useLocale();
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -54,10 +56,10 @@ export default function RegisterPage() {
         login(res.token, res.user);
         router.push("/");
       } else {
-        setError(res.message || "We couldn't create your account. Please try again.");
+        setError(res.message || t("common.tryAgainMoment"));
       }
     } catch {
-      setError("Something went wrong on our side. Please try again.");
+      setError(t("common.somethingWrong"));
     } finally {
       clearTimeout(wakingTimer);
       setWaking(false);
@@ -66,12 +68,12 @@ export default function RegisterPage() {
   };
 
   const fields = [
-    { name: "firstName", label: "First Name", type: "text", placeholder: "John" },
-    { name: "lastName", label: "Last Name", type: "text", placeholder: "Doe" },
-    { name: "username", label: "Username", type: "text", placeholder: "johndoe" },
-    { name: "email", label: "Email Address", type: "email", placeholder: "john@example.com" },
-    { name: "password", label: "Password", type: "password", placeholder: "••••••••" },
-    { name: "confirmPassword", label: "Confirm Password", type: "password", placeholder: "••••••••" },
+    { name: "firstName", label: t("register.firstName"), type: "text", placeholder: "John" },
+    { name: "lastName", label: t("register.lastName"), type: "text", placeholder: "Doe" },
+    { name: "username", label: t("register.username"), type: "text", placeholder: "johndoe" },
+    { name: "email", label: t("auth.email"), type: "email", placeholder: "john@example.com" },
+    { name: "password", label: t("auth.password"), type: "password", placeholder: "••••••••" },
+    { name: "confirmPassword", label: t("register.confirmPassword"), type: "password", placeholder: "••••••••" },
   ] as const;
 
   return (
@@ -83,9 +85,9 @@ export default function RegisterPage() {
             <span className="text-gray-900 dark:text-white">Ne</span>
             <span className="text-blue-600 dark:text-blue-500">Go</span>
           </Link>
-          <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">Create Account</h1>
+          <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">{t("register.title")}</h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Join NeGo and connect with the world
+            {t("register.subtitle")}
           </p>
         </div>
 
@@ -137,14 +139,14 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm shadow-md transition"
           >
-            {loading ? (waking ? "Server is starting… this can take a minute" : "Creating account...") : "Create Account"}
+            {loading ? (waking ? t("auth.serverStarting") : t("register.submitting")) : t("register.submit")}
           </button>
         </form>
 
         <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-6">
-          Already have an account?{" "}
+          {t("register.haveAccount")}{" "}
           <Link href="/login" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">
-            Sign In
+            {t("register.signIn")}
           </Link>
         </p>
       </div>

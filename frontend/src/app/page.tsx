@@ -7,6 +7,7 @@ import { StoriesCarousel } from "@/components/feed/StoriesCarousel";
 import { CreatePostBox } from "@/components/feed/CreatePostBox";
 import { PostCard } from "@/components/feed/PostCard";
 import { apiRequest } from "@/lib/api";
+import { useLocale } from "@/context/LocaleContext";
 import { AppShell } from "@/components/layout/AppShell";
 
 const DEMO_POSTS = [
@@ -229,6 +230,7 @@ function LandingPage() {
 }
 
 function HomeFeed() {
+  const { t } = useLocale();
   const [posts, setPosts] = useState<any[]>(DEMO_POSTS);
   const [loading, setLoading] = useState(false);
 
@@ -252,7 +254,7 @@ function HomeFeed() {
         <CreatePostBox onPostCreated={handlePostCreated} />
         {loading && posts.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700/50 text-center text-sm text-gray-400">
-            Loading personalized feed...
+            {t("feed.loading")}
           </div>
         ) : (
           <div className="space-y-4">

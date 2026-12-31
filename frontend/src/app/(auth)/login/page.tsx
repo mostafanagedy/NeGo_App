@@ -5,10 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
+  const { t } = useLocale();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -36,10 +38,10 @@ export default function LoginPage() {
         login(res.token, res.user);
         router.push("/");
       } else {
-        setError(res.message || "That email and password don't match. Please try again.");
+        setError(res.message || t("auth.badCredentials"));
       }
     } catch (err: any) {
-      setError("Something went wrong on our side. Please try again.");
+      setError(t("common.somethingWrong"));
     } finally {
       clearTimeout(wakingTimer);
       setWaking(false);
@@ -56,9 +58,9 @@ export default function LoginPage() {
             <span className="text-gray-900 dark:text-white">Ne</span>
             <span className="text-blue-600 dark:text-blue-500">Go</span>
           </Link>
-          <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">Welcome Back</h1>
+          <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">{t("auth.welcomeBack")}</h1>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Sign in to continue to your social feed
+            {t("auth.signInSubtitle")}
           </p>
         </div>
 
@@ -71,7 +73,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-              Email Address
+              {t("auth.email")}
             </label>
             <input
               type="email"
@@ -85,7 +87,7 @@ export default function LoginPage() {
 
           <div>
             <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-              Password
+              {t("auth.password")}
             </label>
             <div className="relative">
               <input
@@ -99,7 +101,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
                 aria-pressed={showPassword}
                 className={`password-toggle${showPassword ? " is-revealed" : ""}`}
               >
@@ -120,14 +122,14 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl text-sm shadow-md transition"
           >
-            {loading ? (waking ? "Server is starting… this can take a minute" : "Signing in...") : "Sign In"}
+            {loading ? (waking ? t("auth.serverStarting") : t("auth.signingIn")) : t("auth.signIn")}
           </button>
         </form>
 
         <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-6">
-          Don&apos;t have an account?{" "}
+          {t("auth.noAccount")}{" "}
           <Link href="/register" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">
-            Create One
+            {t("auth.createOne")}
           </Link>
         </p>
       </div>
