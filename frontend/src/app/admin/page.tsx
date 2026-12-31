@@ -60,14 +60,17 @@ export default function AdminPage() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState<{ row: Row; label: string } | null>(null);
-
-  const isAdmin = user?.role === "admin";
+  // The server decides who may open the dashboard, so the page asks it instead
+  // of trusting a role that may not be in the local session.
+  const [denied, setDenied] = useState(false);
 
   const loadOverview = useCallback(async () => {
     const res = await apiRequest("/admin/overview");
     if (res.success) {
       setCounts(res.counts);
       setNewestUsers(res.newestUsers || []);
+    } else if (/administrator/i.test(res.message || "")) {
+      setDenied(true);
     } else {
       setError(res.message || "We couldn't load the overview.");
     }
@@ -85,6 +88,8 @@ export default function AdminPage() {
       setRows(res.items || []);
       setPages(res.pages || 1);
       setTotal(res.total || 0);
+    } else if (/administrator/i.test(res.message || "")) {
+      setDenied(true);
     } else {
       setRows([]);
       setError(res.message || "We couldn't load that list.");
@@ -92,13 +97,13 @@ export default function AdminPage() {
   }, [section, page, search]);
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!user) return;
     if (section === "overview") {
       void loadOverview();
     } else {
       void loadSection();
     }
-  }, [isAdmin, section, loadOverview, loadSection]);
+  }, [user, section, loadOverview, loadSection]);
 
   const sectionLabel = useMemo(
     () => SECTIONS.find((item) => item.key === section)?.label || "",
@@ -166,7 +171,7 @@ export default function AdminPage() {
     );
   }
 
-  if (!isAdmin) {
+  if (!user || denied) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 dark:bg-gray-900">
         <div className="w-full max-w-md rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-xl dark:border-gray-700 dark:bg-gray-800">
