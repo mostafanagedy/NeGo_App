@@ -5,6 +5,7 @@ import { Search, Plus, X, MapPin, Tag, Package } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 const CATEGORIES = ["All", "Electronics", "Clothing", "Furniture", "Vehicles", "Books", "Sports", "Other"];
 
@@ -38,6 +39,7 @@ const CONDITION_COLORS: Record<string, string> = {
 };
 
 export default function MarketplacePage() {
+  const { t } = useLocale();
   const { user } = useAuth();
   const [listings, setListings] = useState<Listing[]>(DEMO_LISTINGS as any);
   const [category, setCategory] = useState("All");
@@ -92,7 +94,7 @@ export default function MarketplacePage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search marketplace..."
+              placeholder={t("market.search")}
               className="w-full pl-9 pr-4 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100"
             />
           </div>
@@ -100,7 +102,7 @@ export default function MarketplacePage() {
             onClick={() => setShowCreate(true)}
             className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition shadow-sm shrink-0"
           >
-            <Plus className="w-4 h-4" /> Sell Item
+            <Plus className="w-4 h-4" /> {t("market.sell")}
           </button>
         </div>
 
@@ -121,7 +123,7 @@ export default function MarketplacePage() {
         {filtered.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-2xl p-12 text-center border border-gray-100 dark:border-gray-700/50">
             <Package className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-400 text-sm">No listings found.</p>
+            <p className="text-gray-400 text-sm">{t("market.empty")}</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3">
@@ -140,7 +142,7 @@ export default function MarketplacePage() {
                 </div>
                 <div className="p-3">
                   <p dir="auto" className="font-bold text-sm text-gray-900 dark:text-gray-100 truncate">{listing.title}</p>
-                  <p className="text-blue-600 dark:text-blue-400 font-extrabold text-base mt-0.5">${listing.price}</p>
+                  <p className="text-blue-600 dark:text-blue-400 font-extrabold text-base mt-0.5">EGP {listing.price}</p>
                   <div className="flex items-center justify-between mt-2">
                     <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${CONDITION_COLORS[listing.condition] || ""}`}>{listing.condition}</span>
                     {listing.location && (
@@ -167,7 +169,7 @@ export default function MarketplacePage() {
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div>
                   <h2 className="text-xl font-black text-gray-900 dark:text-gray-100">{selectedListing.title}</h2>
-                  <p className="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">${selectedListing.price}</p>
+                  <p className="text-2xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">EGP {selectedListing.price}</p>
                 </div>
                 <button onClick={() => setSelectedListing(null)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                   <X className="w-5 h-5 text-gray-400" />
@@ -204,9 +206,9 @@ export default function MarketplacePage() {
             </div>
             <form onSubmit={handleCreate} className="space-y-3">
               {[
-                { name: "title", label: "Title", type: "text", placeholder: "What are you selling?" },
-                { name: "price", label: "Price ($)", type: "number", placeholder: "0" },
-                { name: "location", label: "Location", type: "text", placeholder: "City" },
+                { name: "title", label: t("events.titleLabel"), type: "text", placeholder: t("market.descriptionPlaceholder") },
+                { name: "price", label: t("market.price"), type: "number", placeholder: "0" },
+                { name: "location", label: t("profile.location"), type: "text", placeholder: "City" },
                 { name: "images", label: "Image URL", type: "text", placeholder: "https://..." },
               ].map((f) => (
                 <div key={f.name}>
@@ -222,11 +224,11 @@ export default function MarketplacePage() {
                 </div>
               ))}
               <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Description</label>
+                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("market.description")}</label>
                 <textarea
                   required
                   rows={3}
-                  placeholder="Describe your item..."
+                  placeholder={t("market.descriptionPlaceholder")}
                   value={form.description}
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100 resize-none"

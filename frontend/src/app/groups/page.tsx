@@ -5,6 +5,7 @@ import { Search, Plus, X, Users, Lock, Globe, Crown } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 const CATEGORIES = ["All", "Technology", "Sports", "Art", "Music", "Gaming", "Education", "Business", "Other"];
 
@@ -41,6 +42,7 @@ interface Group {
 }
 
 export default function GroupsPage() {
+  const { t } = useLocale();
   const { user } = useAuth();
   const [tab, setTab] = useState<"discover" | "my">("discover");
   const [groups, setGroups] = useState<Group[]>(DEMO_GROUPS as any);
@@ -112,7 +114,7 @@ export default function GroupsPage() {
             </span>
             <div>
               <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">Groups</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Join communities that match your interests.</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{t("groups.subtitle")}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -122,7 +124,7 @@ export default function GroupsPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search groups..."
+                placeholder={t("groups.search")}
                 className="pl-9 pr-4 py-2 bg-gray-100 dark:bg-gray-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100 w-48"
               />
             </div>
@@ -237,7 +239,7 @@ export default function GroupsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setShowCreate(false)}>
           <div className="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-md shadow-2xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-black text-gray-900 dark:text-gray-100">Create Group</h2>
+              <h2 className="text-lg font-black text-gray-900 dark:text-gray-100">{t("groups.create")}</h2>
               <button onClick={() => setShowCreate(false)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                 <X className="w-4 h-4 text-gray-400" />
               </button>
@@ -245,11 +247,11 @@ export default function GroupsPage() {
 
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Group Name</label>
+                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("groups.name")}</label>
                 <input
                   required
                   type="text"
-                  placeholder="e.g. React Developers Egypt"
+                  placeholder={t("groups.namePlaceholder")}
                   value={form.name}
                   onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100"
@@ -257,10 +259,10 @@ export default function GroupsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Description</label>
+                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("groups.description")}</label>
                 <textarea
                   rows={3}
-                  placeholder="What is this group about?"
+                  placeholder={t("groups.descriptionPlaceholder")}
                   value={form.description}
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                   className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100 resize-none"
@@ -269,7 +271,7 @@ export default function GroupsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("groups.category")}</label>
                   <select
                     value={form.category}
                     onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
@@ -279,14 +281,14 @@ export default function GroupsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">Privacy</label>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">{t("groups.privacy")}</label>
                   <select
                     value={form.privacy}
                     onChange={(e) => setForm((p) => ({ ...p, privacy: e.target.value }))}
                     className="w-full px-3 py-2.5 bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-gray-100"
                   >
-                    <option value="public">Public</option>
-                    <option value="private">Private</option>
+                    <option value="public">{t("common.public")}</option>
+                    <option value="private">{t("common.private")}</option>
                   </select>
                 </div>
               </div>
