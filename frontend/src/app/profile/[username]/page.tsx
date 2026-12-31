@@ -156,13 +156,13 @@ export default function ProfilePage() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <h1 className="text-xl font-black text-gray-900 dark:text-gray-100">
-                    {profile?.firstName} {profile?.lastName}
+                    <span dir="auto">{profile?.firstName} {profile?.lastName}</span>
                   </h1>
                 </div>
                 <p className="text-sm text-gray-400">@{profile?.username}</p>
 
                 {profile?.bio && (
-                  <p className="text-sm text-gray-700 dark:text-gray-300">{profile.bio}</p>
+                  <p dir="auto" className="text-sm text-gray-700 dark:text-gray-300">{profile.bio}</p>
                 )}
 
                 {/* Meta badges */}

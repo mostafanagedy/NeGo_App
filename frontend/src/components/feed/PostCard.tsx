@@ -194,7 +194,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post }) => {
           </Link>
           <div>
             <div className="flex items-center gap-1">
-              <Link href={`/profile/${post.author?.username || "user"}`} className="font-bold text-sm text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
+              <Link dir="auto" href={`/profile/${post.author?.username || "user"}`} className="font-bold text-sm text-gray-900 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition">
                 {post.author?.firstName} {post.author?.lastName}
               </Link>
               {post.author?.isVerified && <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 fill-blue-500/20" />}
@@ -210,7 +210,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post }) => {
       </div>
 
       {/* Post Content */}
-      <div className="text-sm text-gray-800 dark:text-gray-200 mb-3 whitespace-pre-line leading-relaxed">
+      <div dir="auto" className="text-sm text-gray-800 dark:text-gray-200 mb-3 whitespace-pre-line leading-relaxed">
         {renderFormattedContent(post.content)}
       </div>
 
@@ -325,9 +325,9 @@ export const PostCard: React.FC<PostCardProps> = ({ post }) => {
                     <div className="flex-1">
                       <div className="bg-gray-50 dark:bg-gray-700/40 p-2.5 rounded-2xl border border-gray-100 dark:border-gray-700/40">
                         <span className="font-bold text-gray-900 dark:text-gray-100 block mb-0.5">
-                          {comment.author?.firstName} {comment.author?.lastName}
+                          <span dir="auto">{comment.author?.firstName} {comment.author?.lastName}</span>
                         </span>
-                        <p className="text-gray-800 dark:text-gray-200">{comment.content}</p>
+                        <p dir="auto" className="text-gray-800 dark:text-gray-200">{comment.content}</p>
                       </div>
 
                       {/* Comment Actions */}

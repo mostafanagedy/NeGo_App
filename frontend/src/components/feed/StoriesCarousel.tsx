@@ -146,7 +146,7 @@ export const StoriesCarousel = () => {
                 />
               </div>
               <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white drop-shadow-md truncate">
-                {story.name}
+                <span dir="auto">{story.name}</span>
               </span>
             </div>
           ))}

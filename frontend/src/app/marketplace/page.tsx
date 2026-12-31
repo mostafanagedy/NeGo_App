@@ -139,7 +139,7 @@ export default function MarketplacePage() {
                   )}
                 </div>
                 <div className="p-3">
-                  <p className="font-bold text-sm text-gray-900 dark:text-gray-100 truncate">{listing.title}</p>
+                  <p dir="auto" className="font-bold text-sm text-gray-900 dark:text-gray-100 truncate">{listing.title}</p>
                   <p className="text-blue-600 dark:text-blue-400 font-extrabold text-base mt-0.5">${listing.price}</p>
                   <div className="flex items-center justify-between mt-2">
                     <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${CONDITION_COLORS[listing.condition] || ""}`}>{listing.condition}</span>

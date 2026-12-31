@@ -197,7 +197,7 @@ export default function GroupsPage() {
                   {/* Info */}
                   <div className="p-4">
                     <div className="flex items-start justify-between gap-2 mb-1">
-                      <h3 className="font-bold text-gray-900 dark:text-gray-100 leading-tight">{group.name}</h3>
+                      <h3 dir="auto" className="font-bold text-gray-900 dark:text-gray-100 leading-tight">{group.name}</h3>
                       {isAdmin && <Crown className="w-4 h-4 text-yellow-500 shrink-0 mt-0.5" />}
                     </div>
                     <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mb-3">{group.description}</p>
