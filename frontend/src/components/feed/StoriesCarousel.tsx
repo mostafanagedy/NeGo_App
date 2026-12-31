@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { StoryViewer } from "./StoryViewer";
 import { useAuth } from "@/context/AuthContext";
+import { useLocale } from "@/context/LocaleContext";
 
 interface Story {
   id: string;
@@ -41,6 +42,7 @@ const BASE_STORIES: Story[] = [
 ];
 
 export const StoriesCarousel = () => {
+  const { t } = useLocale();
   const { user } = useAuth();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [userStory, setUserStory] = useState<Story | null>(null);
@@ -119,7 +121,7 @@ export const StoriesCarousel = () => {
               )}
             </div>
             <span className="absolute bottom-3 left-3 right-3 text-xs font-semibold text-white drop-shadow-md truncate">
-              {userStory ? "Your Story" : "Add Story"}
+              {userStory ? t("feed.yourStory") : t("feed.addStory")}
             </span>
           </div>
 
