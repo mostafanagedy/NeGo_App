@@ -47,8 +47,8 @@ export default function RegisterPage() {
           firstName: form.firstName,
           lastName: form.lastName,
           username: form.username,
-          email: form.email,
-          password: form.password,
+          email: form.email.trim(),
+          password: form.password.trim(),
         },
       });
 
